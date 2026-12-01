@@ -27,25 +27,32 @@ export function formatMt(value) {
   return value.toLocaleString(undefined, { maximumFractionDigits: 1 })
 }
 
+export function formatScale(value) {
+  if (value == null || Number.isNaN(value)) return '—'
+  const digits = value < 10 ? 2 : 1
+  return value.toLocaleString(undefined, { maximumFractionDigits: digits })
+}
+
 export function unitLabel(gas) {
   if (gas === 'CO2') return 'million tonnes of CO₂'
   return 'million tonnes of CO₂ equivalent'
 }
 
+// One hue: pale clay for low emissions, deep rust for the highest.
+// Log scale so small countries stay distinguishable from the largest emitters.
+const LOW = [255, 228, 196]
+const HIGH = [196, 86, 42]
+const rgb = ([r, g, b]) => `rgb(${r}, ${g}, ${b})`
+
+export const emissionRamp = {
+  low: rgb(LOW),
+  high: rgb(HIGH),
+  none: 'rgba(86, 98, 108, 0.72)',
+}
+
 export function emissionColor(value, max) {
   if (value == null || value <= 0 || !max) return 'rgba(86, 98, 108, 0.72)'
   const t = Math.min(1, Math.log1p(value) / Math.log1p(max))
-  const stops = [
-    [28, 78, 92],
-    [47, 143, 122],
-    [232, 176, 74],
-    [196, 78, 42],
-  ]
-  const scaled = t * (stops.length - 1)
-  const index = Math.min(stops.length - 2, Math.floor(scaled))
-  const local = scaled - index
-  const [r1, g1, b1] = stops[index]
-  const [r2, g2, b2] = stops[index + 1]
-  const channel = (from, to) => Math.round(from + (to - from) * local)
-  return `rgb(${channel(r1, r2)}, ${channel(g1, g2)}, ${channel(b1, b2)})`
+  const channel = (from, to) => Math.round(from + (to - from) * t)
+  return rgb([channel(LOW[0], HIGH[0]), channel(LOW[1], HIGH[1]), channel(LOW[2], HIGH[2])])
 }

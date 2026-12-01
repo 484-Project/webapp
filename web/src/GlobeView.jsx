@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Globe from 'react-globe.gl'
-import { emissionColor, formatMt, unitLabel } from './emissions.js'
+import { emissionColor, emissionRamp, formatMt, formatScale, unitLabel } from './emissions.js'
 
 export default function GlobeView({
   features,
@@ -35,6 +35,14 @@ export default function GlobeView({
       700,
     )
   }, [features, selected])
+
+  const minValue = useMemo(() => {
+    let min = Infinity
+    for (const value of valueByIso.values()) {
+      if (value > 0) min = Math.min(min, value)
+    }
+    return Number.isFinite(min) ? min : 0
+  }, [valueByIso])
 
   const polygons = useMemo(
     () =>
@@ -81,6 +89,21 @@ export default function GlobeView({
         }}
         polygonsTransitionDuration={250}
       />
+      <div className="legend">
+        <p className="legend-title">{unitLabel(gas)}</p>
+        <div
+          className="legend-bar"
+          style={{ background: `linear-gradient(to right, ${emissionRamp.low}, ${emissionRamp.high})` }}
+        />
+        <div className="legend-labels">
+          <span>{minValue ? formatScale(minValue) : ''}</span>
+          <span>{maxValue ? formatScale(maxValue) : ''}</span>
+        </div>
+        <div className="legend-none">
+          <span className="legend-swatch" style={{ background: emissionRamp.none }} />
+          No emissions record
+        </div>
+      </div>
     </div>
   )
 }
