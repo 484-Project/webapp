@@ -1,3 +1,4 @@
+import { GAS_INFO } from './gasInfo.js'
 import { formatMt, sectorsAt, unitLabel, valueAt } from './emissions.js'
 
 function Trend({ country, years, yearIndex, gas }) {
@@ -118,17 +119,18 @@ export default function SidePanel({
             <p className="eyebrow">{data.years[yearIndex]} · {gasLabel}</p>
             <h2>{country.name}</h2>
             {!onMap && <p className="note">This territory is too small to draw on the globe. The figures still apply.</p>}
-          </section>
-          <section className="panel-section">
             <p className="total">
               <span>Total</span>
               <strong>{formatMt(total)}</strong>
               <em>{unitLabel(gas)}</em>
             </p>
-            {gas !== 'CO2' && (
-              <p className="unit-note">
-                Other gases are converted to the amount of CO₂ that would warm the planet by the same amount.
-              </p>
+            {GAS_INFO[gas] && (
+              <div className="unit-note">
+                <p>{GAS_INFO[gas].summary}</p>
+                <a href={GAS_INFO[gas].url} target="_blank" rel="noopener noreferrer">
+                  Read more ({GAS_INFO[gas].source}) →
+                </a>
+              </div>
             )}
           </section>
           <Trend country={country} years={data.years} yearIndex={yearIndex} gas={gas} />

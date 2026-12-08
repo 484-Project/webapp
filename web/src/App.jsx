@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import GlobeView from './GlobeView.jsx'
 import SidePanel from './SidePanel.jsx'
+import Timeline from './Timeline.jsx'
 import { valueAt } from './emissions.js'
 
 const GASES = [
@@ -80,17 +81,6 @@ export default function App() {
           <h1>Which country emits the most greenhouse gases?</h1>
         </div>
         <div className="filters">
-          <label>
-            Year
-            <input
-              type="range"
-              min="0"
-              max={data.years.length - 1}
-              value={yearIndex}
-              onChange={(event) => setYearIndex(Number(event.target.value))}
-            />
-            <strong>{data.years[yearIndex]}</strong>
-          </label>
           <div className="gases" role="group" aria-label="Gas">
             {GASES.map((item) => (
               <button
@@ -115,6 +105,7 @@ export default function App() {
           onSelect={setSelected}
           gas={gas}
         />
+        <Timeline years={data.years} yearIndex={yearIndex} onChange={setYearIndex} />
         <SidePanel
           data={data}
           countries={countries}

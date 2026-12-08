@@ -51,17 +51,6 @@ h1 {
   align-items: end;
 }
 
-.filters label {
-  display: grid;
-  grid-template-columns: auto 180px auto;
-  gap: 10px;
-  align-items: center;
-  color: #c5d2d6;
-  font-size: 13px;
-}
-
-.filters strong { color: #f4f1ea; }
-
 .gases { display: flex; gap: 6px; }
 
 .gases button,
@@ -139,6 +128,89 @@ main {
   border-radius: 3px;
 }
 
+.timeline {
+  position: fixed;
+  right: calc(360px + 24px);
+  bottom: 22px;
+  z-index: 2;
+  width: min(440px, calc(100vw - 360px - 380px));
+  color: #f4f1ea;
+  font-size: 12px;
+  text-shadow: 0 1px 2px rgba(2, 4, 10, 0.85);
+  user-select: none;
+}
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  color: #9eb0b8;
+}
+
+.timeline-head strong { color: #f4f1ea; font-size: 20px; letter-spacing: -0.02em; }
+
+.timeline-track {
+  position: relative;
+  height: 34px;
+  margin: 0 10px;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.timeline-track:focus-visible .timeline-marker { box-shadow: 0 0 0 3px rgba(244, 241, 234, 0.45); }
+
+.timeline-line,
+.timeline-progress {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  height: 2px;
+  border-radius: 99px;
+}
+
+.timeline-line { right: 0; background: #314047; }
+
+.timeline-progress { background: #e0793f; }
+
+.timeline-tick {
+  position: absolute;
+  top: 5px;
+  width: 1px;
+  height: 8px;
+  background: #4a5a61;
+  transform: translateX(-50%);
+}
+
+.timeline-tick.major {
+  top: 2px;
+  height: 14px;
+  width: 2px;
+  background: #9eb0b8;
+}
+
+.timeline-tick span {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c5d2d6;
+  font-size: 11px;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 9px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f4f1ea;
+  border: 3px solid #e0793f;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
 .globe-tip {
   padding: 8px 10px;
   background: #f4f1ea;
@@ -204,7 +276,7 @@ main {
 .matches button:hover { background: #efe8db; }
 
 .panel h2 {
-  margin: 4px 0 8px;
+  margin: 2px 0 0;
   font-size: 32px;
   letter-spacing: -0.03em;
 }
@@ -289,4 +361,7 @@ main {
   .globe-wrap { height: 70vw; min-height: 360px; }
   .legend { position: absolute; bottom: 16px; left: 16px; }
   .panel { margin: 0 16px 16px; }
+  .timeline { position: static; width: auto; margin: 0 16px 16px; }
 }
+.unit-note p { margin: 0 0 4px; }
+.unit-note a { color: #b5541c; }
