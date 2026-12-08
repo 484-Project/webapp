@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import GlobeView from './GlobeView.jsx'
 import SidePanel from './SidePanel.jsx'
 import Timeline from './Timeline.jsx'
-import { valueAt } from './emissions.js'
+import { sectorsAt, valueAt } from './emissions.js'
 
 const GASES = [
   { id: 'all', label: 'All gases' },
@@ -11,6 +11,8 @@ const GASES = [
   { id: 'N2O', label: 'N2O' },
   { id: 'F-gases', label: 'F-gases' },
 ]
+
+const EMPTY_COUNTRIES = []
 
 export default function App() {
   const [data, setData] = useState(null)
@@ -41,7 +43,7 @@ export default function App() {
     }
   }, [])
 
-  const countries = data?.countries ?? []
+  const countries = data?.countries ?? EMPTY_COUNTRIES
   const byCode = useMemo(() => new Map(countries.map((country) => [country.code, country])), [countries])
 
   const valueByIso = useMemo(() => {
@@ -51,6 +53,16 @@ export default function App() {
       values.set(country.code, valueAt(country, yearIndex, gas))
     }
     return values
+  }, [countries, data, gas, yearIndex])
+
+  const mainSectorByIso = useMemo(() => {
+    const sectors = new Map()
+    if (!data) return sectors
+    for (const country of countries) {
+      const mainSector = sectorsAt(country, yearIndex, gas, data.sectors)[0]
+      if (mainSector?.value > 0) sectors.set(country.code, mainSector.name)
+    }
+    return sectors
   }, [countries, data, gas, yearIndex])
 
   const maxValue = useMemo(() => {
@@ -101,6 +113,7 @@ export default function App() {
           valueByIso={valueByIso}
           maxValue={maxValue}
           namesByIso={namesByIso}
+          mainSectorByIso={mainSectorByIso}
           selected={selected}
           onSelect={setSelected}
           gas={gas}

@@ -7,6 +7,7 @@ export default function GlobeView({
   valueByIso,
   maxValue,
   namesByIso,
+  mainSectorByIso,
   selected,
   onSelect,
   gas,
@@ -81,7 +82,8 @@ export default function GlobeView({
           const name = namesByIso.get(iso) || feature.properties.name
           const value = feature.properties.value
           const amount = value == null ? 'No emissions record' : `${formatMt(value)} ${unitLabel(gas)}`
-          return `<div class="globe-tip"><strong>${name}</strong><span>${amount}</span></div>`
+          const mainSector = mainSectorByIso.get(iso) || 'No sector data'
+          return `<div class="globe-tip"><strong>${name}</strong><span>${amount}</span><span>Main sector: ${mainSector}</span></div>`
         }}
         onPolygonHover={(feature) => setHover(feature ? feature.properties.iso : null)}
         onPolygonClick={(feature) => {
